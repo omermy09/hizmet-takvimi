@@ -17,7 +17,7 @@ Android'de iki kurulum yolu vardır: aşağıdaki GitHub Actions adımlarından 
 3. APK'yı telefona aktarın ve dokunun. Android sorarsa, APK'yı açtığınız uygulama için **Bu kaynaktan uygulama yüklemeye izin ver** seçeneğini geçici olarak açın; sonra kurulumu onaylayın.
 4. Uygulamayı açıp **Ayarlar → Android bildirim izni ver**'e dokunun. Bildirim iznini ve **Alarmlar ve hatırlatmalar** için kesin zaman iznini onaylayın.
 
-Bu, test amaçlı imzalanan bir APK'dır; Google Play sürümü değildir. APK'nın kendi cihaz verisi PWA'nın Chrome verisinden ayrıdır. PWA'daki **Ayarlar → Yedekleme → Yedek indir** ile dışa aktarın; APK'yı kurduktan sonra **Yedekten yükle** ile içe aktarın.
+Bu, test amaçlı imzalanan bir APK'dır; Google Play sürümü değildir. Actions indirme dosyası 30 gün saklanır. APK'nın kendi cihaz verisi PWA'nın Chrome verisinden ayrıdır. PWA'daki **Ayarlar → Yedekleme → Yedek indir** ile dışa aktarın; APK'yı kurduktan sonra **Yedekten yükle** ile içe aktarın.
 
 ### PWA olarak ana ekrana ekleme
 
