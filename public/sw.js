@@ -1,5 +1,5 @@
 const BASE='/hizmet-takvimi/';
-const CACHE='hizmet-takvimi-v5';
+const CACHE='hizmet-takvimi-v6';
 const OFFLINE_URLS=[BASE,`${BASE}manifest.json`,`${BASE}apple-touch-icon.png`,`${BASE}icon-192.png`,`${BASE}icon-512.png`];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(OFFLINE_URLS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('hizmet-takvimi-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
