@@ -1,10 +1,10 @@
 # Hizmet Takvimi
 
-> “Bismillah her hayrın başıdır. Biz dahi başta ona başlayacağız.” — Bediüzzaman Said Nursî, *Sözler*, 1. Söz
+> “BİSMİLLÂH her hayrın başıdır. Biz dahi başta ona başlarız.” — Bediüzzaman Said Nursî, *Sözler*, Birinci Söz
 
 Hizmet Takvimi; dersleri, ziyaretleri, ikramları ve meşveret gündemini düzenleyen sade bir kişisel ajandadır. Planı kolaylaştırır, dikkati hizmette tutmaya yardımcı olur.
 
-> “İman hem nurdur, hem kuvvettir.” — Bediüzzaman Said Nursî, *Sözler*, 23. Söz
+> “İman, hem nurdur hem kuvvettir.” — Bediüzzaman Said Nursî, *Sözler*, 23. Söz
 
 ## Android telefona kurulum
 
@@ -82,7 +82,7 @@ Chrome'da bağlantıyı açıp **⋮ → Uygulamayı yükle** ya da **Ana ekrana
 
 Kişiler ve faaliyetler yalnızca uygulamayı kullandığınız cihazın tarayıcısında saklanır; hesapla eşitlenmez. Tarayıcı verilerini temizlemek kayıtları silebilir. Verilerinizi taşımak veya saklamak için **Ayarlar → Yedek indir**'den düzenli yedek alın.
 
-> “İhlâs, amellerde rıza-yı İlâhîden başka hiçbir şeyi maksat yapmamaktır.” — Bediüzzaman Said Nursî, *Lem'alar*, 21. Lem'a
+> “Amelinizde rıza-yı İlahî olmalı.” — Bediüzzaman Said Nursî, *Lem'alar*, 21. Lem'a, Birinci Düstur
 
 Uygulama hatırlatmayı cihaz kapalıyken veya uygulama kapalıyken gönderemez. Takvime güvenilir alarm eklemek için faaliyeti açıp **Takvime ekle** ile `.ics` dosyasını indirin ve Apple Takvim veya Google Takvim'e ekleyin.
 
@@ -112,3 +112,11 @@ npm run build  # TypeScript kontrolü ve üretim derlemesi
 ```
 
 Uygulama hesap veya dış API kullanmaz. İkonlar ve stiller uygulamayla birlikte yerel olarak sunulur.
+
+### Vecizelerin metin kaynakları
+
+Alıntıları, kaynak başlığında Hizmet Vakfı ve DİB'in 2016 asıl nüsha metni olarak belirtilen transkripsiyonlarla karşılaştırdım:
+
+- [Birinci Söz — Bismillah](https://github.com/alitekdemir/Risale-i-Nur-Diyanet/blob/master/obsidian-markdown/01%20S%C3%B6zler/01%20Birinci%20S%C3%B6z.md)
+- [Yirmi Üçüncü Söz — iman bahsi](https://github.com/alitekdemir/Risale-i-Nur-Diyanet/blob/master/obsidian-markdown/01%20S%C3%B6zler/23%20Yirmi%20%C3%9C%C3%A7%C3%BCnc%C3%BC%20S%C3%B6z.md)
+- [Yirmi Birinci Lem'a — Birinci Düstur](https://github.com/alitekdemir/Risale-i-Nur-Diyanet/blob/master/obsidian-markdown/03%20Lem%27alar/21%20Yirmi%20Birinci%20Lem%E2%80%99a.md)
