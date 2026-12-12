@@ -1,26 +1,90 @@
 # Hizmet Takvimi
 
+> “Bismillah her hayrın başıdır. Biz dahi başta ona başlayacağız.” — Bediüzzaman Said Nursî, *Sözler*, 1. Söz
+
+Hizmet Takvimi; dersleri, ziyaretleri, ikramları ve meşveret gündemini düzenleyen sade bir kişisel ajandadır. Planı kolaylaştırır, dikkati hizmette tutmaya yardımcı olur.
+
 > “İman hem nurdur, hem kuvvettir.” — Bediüzzaman Said Nursî, *Sözler*, 23. Söz
 
-Hizmet Takvimi, günlük dersleri, ziyaretleri, ikramları ve meşveret gündemini düzenlemeye yardımcı olan kişisel bir ajandadır. Planı sadeleştirir; asıl vakti hizmete bırakır.
+## Android telefona kurulum
 
-## Telefona veya bilgisayara kurulum
+Uygulama Google Play'den indirilen bir paket değildir. HTTPS adresinden açılır ve telefonun ana ekranına eklenir. **İlk kurulum sırasında internet bağlantısı gerekir**; uygulama dosyaları bir kez yüklendikten sonra çevrimdışı da açılabilir.
 
-Hizmet Takvimi, mağazadan indirilen bir iOS/Android paketi değil; tarayıcıdan açılıp ana ekrana eklenen bir **PWA** uygulamasıdır. Kurulum için uygulamanın HTTPS kullanan bir web adresinde yayımlanmış olması gerekir. Bu GitHub deposunda şu anda herkese açık bir dağıtım adresi tanımlı değildir.
+> **Önemli:** Bu depo şu anda herkese açık, yayımlanmış bir uygulama adresi içermiyor. Aşağıdaki adımları kullanabilmek için Hizmet Takvimi'nin önce HTTPS destekleyen bir web adresinde yayımlanması gerekir. Adres yayımlandığında kullanıcılar yalnızca o bağlantıyı açıp kurulum adımlarını izler.
 
-Uygulama bir HTTPS adresinde yayımlandıktan sonra:
+**Doğrudan ilgili bölüme gidin:** [Hızlı kurulum](#android-hizli-kurulum) · [Android sürümleri](#android-surumleri) · [Android 10+](#android-yeni) · [Android 8–9](#android-eski) · [Android 7 ve eski](#android-cok-eski) · [Samsung](#samsung) · [Xiaomi / Redmi / POCO](#xiaomi) · [Huawei / Honor](#huawei) · [Diğer Android telefonlar](#diger-android) · [Kurulum sorunu](#android-yardim)
 
-- **iPhone / iPad:** Safari'de uygulama adresini açın → **Paylaş** → **Ana Ekrana Ekle** → **Ekle**.
-- **Android:** Chrome'da uygulama adresini açın → **⋮** menüsü → **Uygulamayı yükle** veya **Ana ekrana ekle**.
-- **Bilgisayar:** Chrome veya Edge'de uygulama adresini açın; adres çubuğundaki yükleme simgesini ya da tarayıcı menüsündeki **Uygulamayı yükle** seçeneğini kullanın.
+<a id="android-hizli-kurulum"></a>
+### Hızlı kurulum — Android telefonların çoğu
 
-İlk açılışta uygulama dosyaları indirilip önbelleğe alınır. Sonraki açılışlarda internet bağlantısı olmadan kullanılabilir. Yeni sürümleri almak için ara sıra internete bağlanıp uygulamayı yeniden açın.
+1. Yayımlanmış Hizmet Takvimi bağlantısını **Chrome**'da açın.
+2. Sayfanın tamamen yüklenmesini bekleyin; bunu ilk kurulumda internet bağlıyken yapın.
+3. Sağ üstteki **⋮** menüsüne dokunun.
+4. **Uygulamayı yükle** görünüyorsa ona; görünmüyorsa **Ana ekrana ekle** seçeneğine dokunun. İsimler Chrome ve Android sürümüne göre değişebilir.
+5. Onay ekranında **Yükle** veya **Ekle**'yi seçin. Hizmet Takvimi simgesi ana ekrana gelir; sonraki açılışlarda bu simgeye dokunun.
 
-### Veriler ve hatırlatmalar
+<a id="android-surumleri"></a>
+### Android sürümüne göre
 
-Kişileriniz ve faaliyetleriniz yalnızca kullandığınız cihazın tarayıcısında saklanır; hesapla eşitlenmez. Tarayıcı verilerini temizlemek kayıtları silebilir. Ayarlar'dan düzenli olarak **Yedek indir** ile yedeğinizi alın.
+<a id="android-yeni"></a>
+#### Android 10 ve üzeri
 
-Web uygulaması kapalıyken bildirim gönderemez. Telefon takviminde güvenilir hatırlatma için faaliyeti açıp **Takvime ekle** seçeneğiyle `.ics` dosyasını indirin ve takvim uygulamanıza ekleyin.
+Güncel Chrome ile yukarıdaki hızlı kurulum adımlarını izleyin. Chrome, cihaza göre **Uygulamayı yükle** ya da **Ana ekrana ekle** yazabilir. Her iki seçenek de uygulamayı ana ekrandan açmanızı sağlar.
+
+<a id="android-eski"></a>
+#### Android 8–9
+
+Chrome menüsünde **Ana ekrana ekle** seçeneği görünüyorsa onu kullanın. Bazı eski tarayıcı sürümlerinde ayrı bir “Uygulamayı yükle” bildirimi çıkmayabilir; bu durumda Chrome'u güncelleyip yeniden deneyin.
+
+<a id="android-cok-eski"></a>
+#### Android 7 ve daha eski sürümler
+
+Kurulum ve çevrimdışı kullanım, eski sistem ve tarayıcı desteği nedeniyle değişebilir veya kullanılamayabilir. Mümkünse Android'i ve Chrome'u güncelleyin. Güncelleme yapılamıyorsa uygulama bağlantısını tarayıcıdan kullanabilirsiniz; ana ekrana yükleme her cihazda garanti değildir.
+
+> Menüdeki seçeneği çoğu zaman Android sürümünden çok tarayıcının sürümü ve sitenin HTTPS üzerinden açılması belirler. “Uygulamayı yükle” yoksa “Ana ekrana ekle”yi deneyin.
+
+### Telefon markasına göre kısa yollar
+
+<a id="samsung"></a>
+#### Samsung Galaxy — Chrome veya Samsung Internet
+
+En kolay yol Chrome'u açıp **⋮ → Uygulamayı yükle / Ana ekrana ekle** adımlarını izlemektir. Samsung Internet kullanıyorsanız menüde **Sayfayı şuraya ekle → Ana ekran** seçeneğini arayın. Menü simgesinin yeri Samsung Internet sürümüne göre üstte ya da altta olabilir.
+
+<a id="xiaomi"></a>
+#### Xiaomi, Redmi ve POCO — Chrome veya Mi Browser
+
+Chrome'da **⋮ → Uygulamayı yükle / Ana ekrana ekle** yolunu kullanın. Mi Browser tercih ediliyorsa tarayıcı menüsünde **Ana ekrana ekle** ya da **Kısayol ekle** seçeneğini arayın. HyperOS/MIUI ve tarayıcı sürümüne göre menü adları değişebilir; seçeneği bulamazsanız Chrome'la deneyin.
+
+<a id="huawei"></a>
+#### Huawei ve Honor
+
+Chrome yüklü değilse Huawei Browser veya cihazınızdaki güncel tarayıcıyla yayımlanmış bağlantıyı açın. Tarayıcı menüsünden **Ana ekrana ekle** seçeneğini kullanın. Bu seçeneği göremiyorsanız tarayıcıyı güncelleyin veya mevcutsa Chrome'u kullanın; eski cihazlarda PWA kurulumu sınırlı olabilir.
+
+<a id="diger-android"></a>
+#### Google Pixel, Motorola, OnePlus, Oppo ve diğer Android telefonlar
+
+Chrome'da bağlantıyı açıp **⋮ → Uygulamayı yükle** ya da **Ana ekrana ekle**'yi seçin. Üretici arayüzü farklı olsa da Chrome adımları genellikle aynıdır.
+
+<a id="android-yardim"></a>
+#### Kurulum seçeneği görünmüyorsa
+
+- Bağlantının `https://` ile başladığını kontrol edin; kurulum ve çevrimdışı kullanım için HTTPS gerekir.
+- Sayfayı Chrome'da açın, tamamen yüklenmesini bekleyin ve **⋮** menüsünü yeniden kontrol edin.
+- Chrome'u güncelleyin. Bazı Android sürümlerinde **Uygulamayı yükle** yerine yalnızca **Ana ekrana ekle** yazar.
+- Kurulum görünmüyorsa sayfayı normal tarayıcı sekmesinde kullanabilirsiniz; uygulama ana ekrana eklenemeyebilir.
+
+## iPhone ve bilgisayara kurulum
+
+- **iPhone / iPad:** Safari'de yayımlanmış HTTPS bağlantısını açın → **Paylaş** → **Ana Ekrana Ekle** → **Ekle**.
+- **Bilgisayar:** Chrome veya Edge'de bağlantıyı açın; adres çubuğundaki yükleme simgesini ya da tarayıcı menüsündeki **Uygulamayı yükle** seçeneğini kullanın.
+
+## Veriler ve hatırlatmalar
+
+Kişiler ve faaliyetler yalnızca uygulamayı kullandığınız cihazın tarayıcısında saklanır; hesapla eşitlenmez. Tarayıcı verilerini temizlemek kayıtları silebilir. Verilerinizi taşımak veya saklamak için **Ayarlar → Yedek indir**'den düzenli yedek alın.
+
+> “İhlâs, amellerde rıza-yı İlâhîden başka hiçbir şeyi maksat yapmamaktır.” — Bediüzzaman Said Nursî, *Lem'alar*, 21. Lem'a
+
+Uygulama hatırlatmayı cihaz kapalıyken veya uygulama kapalıyken gönderemez. Takvime güvenilir alarm eklemek için faaliyeti açıp **Takvime ekle** ile `.ics` dosyasını indirin ve Apple Takvim veya Google Takvim'e ekleyin.
 
 ## Kaynak kodunu indirme ve kendin yayımlama
 
@@ -31,14 +95,14 @@ git clone --branch arena/1d9e55b7-hizmet-takvimi https://github.com/omermy09/hiz
 cd hizmet-takvimi
 ```
 
-Node.js **20.19+** veya **22.12+** ve npm kurulu olmalıdır. Ardından:
+Node.js **20.19+** veya **22.12+** ve npm kurulu olmalıdır:
 
 ```sh
 npm install
 npm run build
 ```
 
-Oluşan `dist/` klasörünü HTTPS destekleyen bir statik web barındırma hizmetine yükleyin. PWA kurulumu ve çevrimdışı önbellek için HTTPS gerekir. Geliştirme sırasında yerel önizleme için `npm run dev` komutunu kullanabilirsiniz.
+Oluşan `dist/` klasörünü HTTPS destekleyen statik web barındırma hizmetine yükleyin. Geliştirme sırasında yerel sunucu için `npm run dev` komutunu kullanabilirsiniz.
 
 ## Geliştirme kontrolleri
 
@@ -47,4 +111,4 @@ npm test       # Arayüz akışları
 npm run build  # TypeScript kontrolü ve üretim derlemesi
 ```
 
-Uygulama sunucu, hesap veya dış API kullanmaz. İkonlar ve stiller uygulamayla birlikte yerel olarak sunulur.
+Uygulama hesap veya dış API kullanmaz. İkonlar ve stiller uygulamayla birlikte yerel olarak sunulur.
