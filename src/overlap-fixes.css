@@ -232,6 +232,13 @@
 .guide-progress button.active::before {
   background: var(--accent);
 }
+@media (max-width: 480px) {
+  /* iOS date/time controls have a wider intrinsic minimum than their grid track. */
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 370px) {
   .color-row {
     grid-template-columns: 50px minmax(0, 1fr) 44px;
