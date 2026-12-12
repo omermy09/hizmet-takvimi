@@ -45,3 +45,16 @@ button:active,.button:active,.small-button:active,.today-button:active,.chip:act
 .screen{animation:screen-enter .2s ease both}
 @keyframes screen-enter{from{opacity:0;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.repeat-control{min-width:0;margin:14px 0 8px;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 3%,var(--surface))}
+.repeat-control legend{padding:0 5px;font-size:13px;font-weight:650}
+.repeat-enable{display:flex;align-items:center;gap:9px;min-height:38px;font-size:13px;font-weight:600}
+.repeat-enable input{width:18px;height:18px;accent-color:var(--accent)}
+.repeat-control>.field-label{display:block;margin:8px 0 7px}
+.repeat-days{display:flex;justify-content:space-between;gap:5px;margin:0 0 12px}
+.repeat-day{width:38px;height:38px;min-width:36px;padding:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600}
+.repeat-day.selected{border-color:var(--accent);background:var(--accent);color:#fff}
+.repeat-end{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600}
+.repeat-end input{width:100%;margin-top:2px}
+.repeat-control>small{display:block;margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4}
+.repeat-scope-note{font-weight:600}
+.repeat-summary{color:var(--accent);font-size:12px}

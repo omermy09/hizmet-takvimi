@@ -2,7 +2,7 @@ import {describe,it,expect,beforeEach,vi} from 'vitest';
 import {fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
-import {blankData,makeIcs} from './utils';
+import {blankData,expandEvents,formatDate,makeIcs} from './utils';
 
 async function loadDemo(user:ReturnType<typeof userEvent.setup>){
   await user.click(screen.getByRole('button',{name:'Ayarlar'}));
@@ -137,6 +137,60 @@ describe('Hizmet Takvimi kritik kullanıcı akışları',()=>{
     expect(ics).toContain('DTSTART;TZID=Europe/Istanbul:20261212T200000');
     expect(ics).toContain('TRIGGER:-P1D');expect(ics).toContain('TRIGGER:-PT1H');expect(ics).toContain('İman dersi\\, özel');
     expect(ics.split('\r\n').every(line=>new TextEncoder().encode(line).length<=75)).toBe(true);
+  });
+
+  it('haftalık tekrar günlerini ve bitiş tarihini dahil ederek örnekleri üretir',()=>{
+    const event={id:'weekly',tur:'ders' as const,baslik:'Haftalık ders',tarih:'2026-01-05',baslangic:'20:00',durum:'planlandi' as const,hatirlatmaYok:true,tekrar:{tur:'haftalik' as const,gunler:[0,2],bitisTarihi:'2026-01-14'}};
+    expect(expandEvents([event],'2026-01-01','2026-01-20').map(e=>e.tarih)).toEqual(['2026-01-05','2026-01-07','2026-01-12','2026-01-14']);
+    expect(expandEvents([{...event,tekrar:{...event.tekrar,bitisTarihi:undefined}}],'2026-01-10','2026-01-16').map(e=>e.tarih)).toEqual(['2026-01-12','2026-01-14']);
+  });
+
+  it('faaliyet formunda haftalık günleri ve isteğe bağlı bitişi saklar',async()=>{
+    const user=userEvent.setup();render(<App/>);
+    const start=new Date();start.setHours(12,0,0,0);const end=new Date(start);end.setDate(end.getDate()+14);
+    const toDate=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const labels=['Pt','Sa','Ça','Pe','Cu','Ct','Pa'],startDay=(start.getDay()+6)%7,otherDay=(startDay+2)%7;
+    await user.click(screen.getByRole('button',{name:'Yeni faaliyet ekle'}));
+    await user.type(screen.getByLabelText('Başlık'),'Haftalık faaliyet');
+    await user.click(screen.getByRole('checkbox',{name:'Haftada tekrarla'}));
+    await user.click(screen.getByRole('button',{name:`Tekrar günü ${labels[otherDay]}`}));
+    fireEvent.change(screen.getByLabelText(/Bitiş tarihi/),{target:{value:toDate(end)}});
+    await user.click(screen.getByRole('button',{name:'Kaydet'}));
+    await waitFor(()=>{
+      const stored=JSON.parse(localStorage.getItem('hizmet-takvimi-v1')||'{}');
+      expect(stored.faaliyetler).toHaveLength(1);
+      expect(stored.faaliyetler[0].tekrar).toEqual({tur:'haftalik',gunler:[startDay,otherDay].sort((a,b)=>a-b),bitisTarihi:toDate(end)});
+    });
+    expect(screen.getByRole('checkbox',{name:'Haftada tekrarla'})).toBeChecked();
+  });
+
+  it('iCalendar tekrarlanan her tarih için ayrı etkinlik kimliği üretir',()=>{
+    const event={id:'repeat-ics',tur:'ders' as const,baslik:'Haftalık ders',tarih:'2026-01-05',baslangic:'20:00',durum:'planlandi' as const,hatirlatmaYok:true,tekrar:{tur:'haftalik' as const,gunler:[0,2]}};
+    const instances=expandEvents([event],'2026-01-05','2026-01-07'),ics=makeIcs(instances);
+    expect(ics.match(/UID:/g)).toHaveLength(2);
+    expect(ics).toContain('UID:repeat-ics-2026-01-05@hizmet-takvimi.local');
+    expect(ics).toContain('UID:repeat-ics-2026-01-07@hizmet-takvimi.local');
+  });
+
+  it('tekrarlanan faaliyeti Bugün, Yarın ve Takvim ekranlarında doğru tarihlerde gösterir',async()=>{
+    const now=new Date();now.setHours(12,0,0,0);
+    const weekStart=new Date(now);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+    const toDate=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const todayDay=(now.getDay()+6)%7,tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
+    const data={...blankData,faaliyetler:[{id:'weekly-flow',tur:'ders' as const,baslik:'Haftalık plan',tarih:toDate(weekStart),baslangic:'20:15',durum:'planlandi' as const,hatirlatmaYok:true,tekrar:{tur:'haftalik' as const,gunler:[todayDay,(todayDay+1)%7],bitisTarihi:toDate(new Date(tomorrow.getTime()+7*86400000))}}]};
+    localStorage.setItem('hizmet-takvimi-v1',JSON.stringify(data));
+    const user=userEvent.setup();render(<App/>);
+    expect(screen.getAllByText('Haftalık plan').length).toBeGreaterThan(0);
+    const todayCard=screen.getAllByRole('button',{name:/20:15/}).find(button=>button.className==='event-main');
+    expect(todayCard).toBeTruthy();await user.click(todayCard!);
+    expect(screen.getByText('Bugün · 20:15')).toBeInTheDocument();
+    await user.click(screen.getByRole('button',{name:'Kapat'}));
+    await user.click(screen.getAllByRole('button',{name:/20:15/}).find(button=>button.className==='tomorrow-row')!);
+    expect(screen.getByText(`${formatDate(toDate(tomorrow),{weekday:'long',day:'numeric',month:'long'})} · 20:15`)).toBeInTheDocument();
+    await user.click(screen.getByRole('button',{name:'Kapat'}));
+    await user.click(screen.getByRole('button',{name:'Takvim'}));
+    expect(screen.getAllByText('Haftalık plan').length).toBeGreaterThan(0);
+    expect(screen.getByRole('button',{name:'Ders'})).toHaveAttribute('aria-pressed','false');
   });
 
 });
