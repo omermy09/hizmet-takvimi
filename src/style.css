@@ -11,3 +11,37 @@ html[data-theme="koyu"]{color-scheme:dark;--surface:#252824;--cream:#1c201c;--in
 .wa-recipient-list{max-height:205px;overflow:auto;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.wa-recipient-list .agenda-check{gap:8px}.wa-recipient-list .agenda-check span{flex:1}.wa-vars{display:block;line-height:1.55;margin:5px 0}.wa-preview{white-space:pre-wrap;word-break:break-word;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:13px;line-height:1.55}.wa-actions{margin-top:13px}.wa-actions .button{flex:1}.wa-confirm{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;margin-top:10px;border-radius:11px;background:color-mix(in srgb,var(--accent) 9%,var(--surface))}.wa-confirm p{font-size:11px;color:var(--muted);line-height:1.4}.wa-count{margin-top:10px}
 .person-search{margin:0 0 8px;height:40px}.person-search input{height:36px!important;font-size:12px}
 .meeting-schedule-form{padding:14px;margin:12px 0 16px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:15px;background:color-mix(in srgb,var(--accent) 5%,var(--surface))}.meeting-form-title{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:16px;font-weight:600;font-family:inherit}.meeting-schedule-form>.muted{font-size:11px;line-height:1.5;margin:7px 0}.carry-note{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:9px;background:var(--surface);font-size:11px;color:var(--muted)}.meeting-schedule-form .button-row{justify-content:flex-end}.meeting-intro{font-size:11px;line-height:1.5;margin:0 0 12px}.meeting-list-head{margin-top:15px}.meeting-list-head h2{font-size:18px;font-weight:600;font-family:inherit;margin:0}.meeting-record{border:1px solid var(--line);border-radius:15px;background:var(--surface);margin:10px 0;overflow:hidden}.meeting-record-head{width:100%;min-height:68px;border:0;background:transparent;display:flex;align-items:center;gap:11px;padding:10px 12px;text-align:left}.meeting-date-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 11%,var(--surface));color:var(--accent)}.meeting-record-info{flex:1;display:flex;flex-direction:column;gap:4px}.meeting-record-info b{font-size:12px}.meeting-record-info small{font-size:11px;color:var(--muted)}.meeting-record-head>svg{transition:transform .16s}.meeting-record-head>svg.rotate{transform:rotate(180deg)}.meeting-record-body{padding:0 13px 13px;border-top:1px solid var(--line)}.discussed-item{min-height:47px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);font-size:12px}.discussed-item input{width:19px;height:19px;accent-color:var(--accent)}.discussed-item span{flex:1}.discussed-item span.discussed{color:var(--muted);text-decoration:line-through}.discussed-item small{font-size:10px;color:var(--muted)}.meeting-notes{width:100%;min-height:78px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px;resize:vertical}.meeting-record-body .field-label{margin-top:13px}
+
+/* Shared visual polish: consistent corners, quieter shadows, and clearer supporting text. */
+:root{--radius:14px;--shadow-soft:0 2px 9px rgba(36,33,25,.055);--muted:#625f58}
+.event-card,.empty-card,.pending-card,.settings-card,.group-card,.agenda-item,.decision-card{border-radius:var(--radius);box-shadow:var(--shadow-soft)}
+.event-card{position:relative;border-left:0}
+.event-card::before{position:absolute;z-index:1;top:0;bottom:0;left:0;width:4px;border-radius:var(--radius) 0 0 var(--radius);background:var(--event-color);content:"";pointer-events:none}
+.event-main{padding-left:16px}
+.small-button,.button,.today-button,.icon-btn,.chip,.type-pill,.attendance-toggle,.count-badge,.person-tag,.type-choice,.calendar-day,.week-day,.segmented,.segmented button{border-radius:var(--radius)}
+.type-pill{font-size:11px}
+.event-meta,.event-sub{font-size:13px}
+.event-sub b{color:var(--ink);font-weight:650}
+.attendance-toggle{min-height:36px;padding:0 10px;margin-bottom:10px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600}
+.nav-item{font-size:11px}
+.weekday,.week-day small{font-size:12px;color:#625f58}
+.list-caption,.group-card small,.att-status,.topbar small{font-size:12px}
+.chip{font-size:12px}
+.calendar-filters .chip{display:inline-flex;align-items:center;gap:6px}
+.calendar-filters .chip:not(.active)::before{width:7px;height:7px;border-radius:50%;background:var(--filter-color);content:"";flex:none}
+.calendar-filters .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.calendar-filters .chip.active::before{width:7px;height:7px;border-radius:50%;background:#fff;content:"";flex:none}
+.dots{gap:4px}
+.dots i{width:6px;height:6px}
+.week-day .dots{min-height:7px}
+.event-card,.empty-card,.pending-card,.settings-card,.group-card,.agenda-item,.decision-card{box-shadow:var(--shadow-soft)}
+.fab{left:calc(50% + 192px);right:auto;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:var(--radius);box-shadow:0 4px 12px rgba(15,81,50,.2)}
+@media(max-width:480px){.fab{left:auto;right:18px;transform:none}}
+.main-content{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+button,.button,.small-button,.today-button,.chip,.fab{transition:transform .18s ease,opacity .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+button:active,.button:active,.small-button:active,.today-button:active,.chip:active{transform:scale(.97);opacity:.86}
+.fab:active{transform:translateX(-50%) scale(.96)}
+@media(max-width:480px){.fab:active{transform:scale(.96)}}
+.screen{animation:screen-enter .2s ease both}
+@keyframes screen-enter{from{opacity:0;transform:translateX(7px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
