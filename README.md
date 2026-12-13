@@ -6,6 +6,14 @@ Hizmet Takvimi; dersleri, ziyaretleri, ikramları ve meşveret gündemini düzen
 
 > “İman, hem nurdur hem kuvvettir.” — Bediüzzaman Said Nursî, *Sözler*, 23. Söz
 
+## İndirmeler
+
+- **Web uygulaması:** [Hizmet Takvimi’ni aç](https://omermy09.github.io/hizmet-takvimi/)
+- **Android APK ZIP’i:** [Güncel APK’yı indir](https://api.github.com/repos/omermy09/hizmet-takvimi/actions/artifacts/16641015223/zip) · [En son başarılı APK derlemelerini gör](https://github.com/omermy09/hizmet-takvimi/actions/workflows/android-apk.yml)
+- **Kaynak kodu ZIP’i:** [Bu dalın kaynak kodunu indir](https://github.com/omermy09/hizmet-takvimi/archive/refs/heads/arena/1d9e55b7-hizmet-takvimi.zip)
+
+> Android APK ZIP’i GitHub Actions’ta 30 gün saklanır. Bağlantı süresi dolarsa en son başarılı derlemenin **Artifacts** bölümünden yeni ZIP’i indirin.
+
 ## Android telefona kurulum
 
 Android'de iki kurulum yolu vardır: aşağıdaki GitHub Actions adımlarından **APK indirip kurabilir** veya Hizmet Takvimi'ni Chrome'dan PWA olarak ana ekrana ekleyebilirsiniz. APK, bildirim izni verildiğinde uygulama kapalıyken de yerel hatırlatmalar planlayabilir.
