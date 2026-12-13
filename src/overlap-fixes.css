@@ -1,0 +1,270 @@
+/*
+  Responsive content-overflow safeguards audited across the home, calendar,
+  contacts, meetings, settings, detail dialogs, and long-form chips/toasts.
+*/
+.topbar > div:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+}
+.topbar > div:nth-child(2) strong,
+.topbar > div:nth-child(2) small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.color-row,
+.palette {
+  min-width: 0;
+}
+.color-row {
+  grid-template-columns: minmax(48px, auto) minmax(0, 1fr) 44px auto;
+}
+.color-row input[type='color'],
+.color-setting input {
+  min-width: 44px;
+}
+.screen-title-row > div,
+.section-heading > div {
+  min-width: 0;
+}
+.screen-title-row h1,
+.section-heading h2,
+.event-title-row b,
+.event-meta span,
+.event-sub,
+.tomorrow-row > span:nth-child(3),
+.person-info b,
+.person-info small,
+.group-card > span:nth-child(2),
+.group-card b,
+.agenda-top b,
+.meeting-record-info,
+.meeting-record-info b,
+.meeting-record-info small,
+.attendee-row > span,
+.agenda-check > span,
+.discussed-item > span,
+.notice-box > span,
+.reminder-strip > span,
+.tip-note > span,
+.carry-note > span,
+.wa-confirm p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.screen-title-row > div {
+  flex: 1 1 auto;
+}
+.screen-title-row > button,
+.month-control > button {
+  flex: none;
+}
+.month-control > b {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.event-time,
+.event-main > svg,
+.attendance-person .check,
+.attendance-person .att-status,
+.meeting-date-icon,
+.meeting-record-head > svg,
+.notice-box > svg,
+.reminder-strip > svg,
+.tip-note > svg,
+.carry-note > svg {
+  flex: none;
+}
+.event-title-row b,
+.event-meta span,
+.event-sub,
+.group-card b,
+.agenda-top b,
+.attendee-row > span,
+.agenda-check > span,
+.discussed-item > span {
+  text-align: start;
+}
+.month-control {
+  gap: 4px;
+}
+.calendar-grid,
+.week-grid {
+  grid-template-columns: repeat(7, minmax(44px, 1fr));
+  gap: 2px;
+}
+.action-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.action-grid .small-button {
+  min-width: 0;
+  padding-inline: 6px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+}
+.action-grid .small-button svg {
+  flex: none;
+}
+.inline-form {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.inline-form input {
+  min-width: 0;
+  flex: 1 1 130px;
+}
+.inline-form select {
+  min-width: 0;
+  flex: 0 1 100px;
+}
+.inline-form .button {
+  flex: 0 0 auto;
+}
+.repeat-days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+  justify-content: start;
+  gap: 6px;
+}
+.repeat-day {
+  width: 100%;
+  min-width: 44px;
+  height: 44px;
+}
+.notice-box > svg {
+  margin-top: 2px;
+}
+.wa-actions .button {
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.3;
+}
+.wa-confirm p {
+  flex: 1 1 auto;
+  margin: 0;
+}
+.switch-row > span {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 8px 10px 8px 0;
+  overflow-wrap: anywhere;
+}
+.switch-row input {
+  flex: none;
+}
+
+/* Keep narrow-screen actions usable without truncating their labels. */
+.small-button,
+.today-button,
+.chip,
+.attendance-toggle,
+.attendance-person,
+.text-link,
+.back-link,
+.howto-toggle,
+.select-person,
+.segmented button,
+.reminder-strip button,
+.toast button,
+.search-box button,
+.pending-card button,
+.agenda-top,
+.agenda-check,
+.repeat-enable,
+.color-setting input,
+.color-row input[type='color'] {
+  min-height: 44px;
+}
+.reminder-strip button,
+.search-box button {
+  min-width: 44px;
+}
+.attendance-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+.swatch {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent !important;
+}
+.swatch::before {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #0002;
+  border-radius: 50%;
+  background: var(--swatch-color);
+  content: '';
+}
+.guide-progress {
+  min-height: 44px;
+  align-items: center;
+}
+.guide-progress button {
+  position: relative;
+  height: 44px;
+  background: transparent;
+}
+.guide-progress button::before {
+  position: absolute;
+  top: 20px;
+  right: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 8px;
+  background: var(--line);
+  content: '';
+}
+.guide-progress button.active {
+  background: transparent;
+}
+.guide-progress button.active::before {
+  background: var(--accent);
+}
+@media (max-width: 480px) {
+  /* iOS date/time controls have a wider intrinsic minimum than their grid track. */
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 370px) {
+  .color-row {
+    grid-template-columns: 50px minmax(0, 1fr) 44px;
+  }
+  .calendar-grid,
+  .week-grid {
+    margin-left: -13px;
+    margin-right: -13px;
+  }
+  .attendee-row {
+    flex-wrap: wrap;
+  }
+  .attendee-row > span {
+    flex: 1 1 100%;
+  }
+  .treat-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .treat-row input,
+  .treat-row select {
+    min-width: 0;
+    flex: 1 1 100px;
+  }
+  .treat-row .small-button,
+  .treat-row .icon-btn {
+    flex: 0 0 auto;
+  }
+}

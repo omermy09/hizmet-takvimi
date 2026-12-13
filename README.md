@@ -6,11 +6,30 @@ Hizmet Takvimi; dersleri, ziyaretleri, ikramları ve meşveret gündemini düzen
 
 > “İman, hem nurdur hem kuvvettir.” — Bediüzzaman Said Nursî, *Sözler*, 23. Söz
 
+## İndirmeler
+
+- **Web uygulaması:** [Hizmet Takvimi’ni aç](https://omermy09.github.io/hizmet-takvimi/)
+- **Android APK ZIP’i:** [Güncel APK’yı indir](https://api.github.com/repos/omermy09/hizmet-takvimi/actions/artifacts/16641015223/zip) · [En son başarılı APK derlemelerini gör](https://github.com/omermy09/hizmet-takvimi/actions/workflows/android-apk.yml)
+- **Kaynak kodu ZIP’i:** [Bu dalın kaynak kodunu indir](https://github.com/omermy09/hizmet-takvimi/archive/refs/heads/arena/1d9e55b7-hizmet-takvimi.zip)
+
+> Android APK ZIP’i GitHub Actions’ta 30 gün saklanır. Bağlantı süresi dolarsa en son başarılı derlemenin **Artifacts** bölümünden yeni ZIP’i indirin.
+
 ## Android telefona kurulum
 
-Uygulama Google Play'den indirilen bir paket değildir. HTTPS adresinden açılır ve telefonun ana ekranına eklenir. **İlk kurulum sırasında internet bağlantısı gerekir**; uygulama dosyaları bir kez yüklendikten sonra çevrimdışı da açılabilir.
+Android'de iki kurulum yolu vardır: aşağıdaki GitHub Actions adımlarından **APK indirip kurabilir** veya Hizmet Takvimi'ni Chrome'dan PWA olarak ana ekrana ekleyebilirsiniz. APK, bildirim izni verildiğinde uygulama kapalıyken de yerel hatırlatmalar planlayabilir.
 
-> **Önemli:** Bu depo şu anda herkese açık, yayımlanmış bir uygulama adresi içermiyor. Aşağıdaki adımları kullanabilmek için Hizmet Takvimi'nin önce HTTPS destekleyen bir web adresinde yayımlanması gerekir. Adres yayımlandığında kullanıcılar yalnızca o bağlantıyı açıp kurulum adımlarını izler.
+### APK indirip kurma
+
+1. Depodaki [Build Android APK iş akışını](https://github.com/omermy09/hizmet-takvimi/actions/workflows/android-apk.yml) açın ve en son başarılı çalışmayı seçin.
+2. **Artifacts** bölümünden `hizmet-takvimi-android-debug-apk` dosyasını indirin ve ZIP içinden `app-debug.apk` dosyasını çıkarın.
+3. APK'yı telefona aktarın ve dokunun. Android sorarsa, APK'yı açtığınız uygulama için **Bu kaynaktan uygulama yüklemeye izin ver** seçeneğini geçici olarak açın; sonra kurulumu onaylayın.
+4. Uygulamayı açıp **Ayarlar → Android bildirim izni ver**'e dokunun. Bildirim iznini ve **Alarmlar ve hatırlatmalar** için kesin zaman iznini onaylayın.
+
+Bu, test amaçlı imzalanan bir APK'dır; Google Play sürümü değildir. Actions indirme dosyası 30 gün saklanır. APK'nın kendi cihaz verisi PWA'nın Chrome verisinden ayrıdır. PWA'daki **Ayarlar → Yedekleme → Yedek indir** ile dışa aktarın; APK'yı kurduktan sonra **Yedekten yükle** ile içe aktarın.
+
+### PWA olarak ana ekrana ekleme
+
+> **Önemli:** PWA'yı kullanmak için HTTPS destekleyen yayımlanmış adres gerekir. Bu sürüm [GitHub Pages'te yayımlıdır](https://omermy09.github.io/hizmet-takvimi/).
 
 **Doğrudan ilgili bölüme gidin:** [Hızlı kurulum](#android-hizli-kurulum) · [Android sürümleri](#android-surumleri) · [Android 10+](#android-yeni) · [Android 8–9](#android-eski) · [Android 7 ve eski](#android-cok-eski) · [Samsung](#samsung) · [Xiaomi / Redmi / POCO](#xiaomi) · [Huawei / Honor](#huawei) · [Diğer Android telefonlar](#diger-android) · [Kurulum sorunu](#android-yardim)
 
@@ -80,11 +99,11 @@ Chrome'da bağlantıyı açıp **⋮ → Uygulamayı yükle** ya da **Ana ekrana
 
 ## Veriler ve hatırlatmalar
 
-Kişiler ve faaliyetler yalnızca uygulamayı kullandığınız cihazın tarayıcısında saklanır; hesapla eşitlenmez. Tarayıcı verilerini temizlemek kayıtları silebilir. Verilerinizi taşımak veya saklamak için **Ayarlar → Yedek indir**'den düzenli yedek alın.
+Kişiler ve faaliyetler yalnızca kullandığınız cihazda saklanır; hesapla eşitlenmez. PWA'nın Chrome verisi ile APK'nın uygulama verisi birbirinden ayrıdır. Tarayıcı veya uygulama verilerini temizlemek kayıtları silebilir. Verilerinizi taşımak veya saklamak için **Ayarlar → Yedek indir**'den yedek alın ve diğer kurulumda **Yedekten yükle**'yi kullanın.
 
 > “Amelinizde rıza-yı İlahî olmalı.” — Bediüzzaman Said Nursî, *Lem'alar*, 21. Lem'a, Birinci Düstur
 
-Uygulama hatırlatmayı cihaz kapalıyken veya uygulama kapalıyken gönderemez. Takvime güvenilir alarm eklemek için faaliyeti açıp **Takvime ekle** ile `.ics` dosyasını indirin ve Apple Takvim veya Google Takvim'e ekleyin.
+**Web/PWA sürümü**, uygulama kapalıyken arka plan bildirimi gönderemez; güvenilir alarm için faaliyeti açıp **Takvime ekle** ile `.ics` dosyasını takviminize aktarın. **Android APK**, bildirim ve kesin alarm izinleri verildiğinde faaliyet hatırlatmalarını yerel olarak planlayabilir. Android'in pil tasarrufu ve üretici ayarları yine de gecikmeye neden olabilir.
 
 ## Kaynak kodunu indirme ve kendin yayımlama
 
