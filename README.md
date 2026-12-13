@@ -9,10 +9,10 @@ Hizmet Takvimi; dersleri, ziyaretleri, ikramları ve meşveret gündemini düzen
 ## İndirmeler
 
 - **Web uygulaması:** [Hizmet Takvimi’ni aç](https://omermy09.github.io/hizmet-takvimi/)
-- **Android APK ZIP’i:** [Güncel APK’yı indir](https://api.github.com/repos/omermy09/hizmet-takvimi/actions/artifacts/16641015223/zip) · [En son başarılı APK derlemelerini gör](https://github.com/omermy09/hizmet-takvimi/actions/workflows/android-apk.yml)
+- **Android APK ZIP’i:** [Güncel APK’yı indir (GitHub oturumu gerekmez)](https://github.com/omermy09/hizmet-takvimi/releases/download/android-debug-latest/hizmet-takvimi-android-debug-apk.zip) · [APK sürüm sayfası](https://github.com/omermy09/hizmet-takvimi/releases/tag/android-debug-latest)
 - **Kaynak kodu ZIP’i:** [Bu dalın kaynak kodunu indir](https://github.com/omermy09/hizmet-takvimi/archive/refs/heads/arena/1d9e55b7-hizmet-takvimi.zip)
 
-> Android APK ZIP’i GitHub Actions’ta 30 gün saklanır. Bağlantı süresi dolarsa en son başarılı derlemenin **Artifacts** bölümünden yeni ZIP’i indirin.
+> Yukarıdaki **Sürüm sayfası** herkese açık, oturum açmadan indirilebilir ve Actions dosyalarının 30 günlük süresinden etkilenmez. Teknik derleme dosyaları Actions **Artifacts** bölümünde ayrıca 30 gün tutulur.
 
 ## Android telefona kurulum
 
@@ -20,8 +20,8 @@ Android'de iki kurulum yolu vardır: aşağıdaki GitHub Actions adımlarından 
 
 ### APK indirip kurma
 
-1. Depodaki [Build Android APK iş akışını](https://github.com/omermy09/hizmet-takvimi/actions/workflows/android-apk.yml) açın ve en son başarılı çalışmayı seçin.
-2. **Artifacts** bölümünden `hizmet-takvimi-android-debug-apk` dosyasını indirin ve ZIP içinden `app-debug.apk` dosyasını çıkarın.
+1. [Hizmet Takvimi Android APK ZIP’ini](https://github.com/omermy09/hizmet-takvimi/releases/download/android-debug-latest/hizmet-takvimi-android-debug-apk.zip) indirin. Bu bağlantı herkese açıktır; GitHub’da oturum açmanız gerekmez.
+2. İndirilen ZIP’i açın ve içindeki `app-debug.apk` dosyasını çıkarın. ZIP indirmezseniz [APK sürüm sayfasını](https://github.com/omermy09/hizmet-takvimi/releases/tag/android-debug-latest) açıp dosyayı oradan indirin.
 3. APK'yı telefona aktarın ve dokunun. Android sorarsa, APK'yı açtığınız uygulama için **Bu kaynaktan uygulama yüklemeye izin ver** seçeneğini geçici olarak açın; sonra kurulumu onaylayın.
 4. Uygulamayı açıp **Ayarlar → Android bildirim izni ver**'e dokunun. Bildirim iznini ve **Alarmlar ve hatırlatmalar** için kesin zaman iznini onaylayın.
 
